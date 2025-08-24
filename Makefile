@@ -6,7 +6,7 @@
 #    By: pstrohal <pstrohal@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/07/08 10:32:41 by pstrohal          #+#    #+#              #
-#    Updated: 2024/08/17 14:52:44 by pstrohal         ###   ########.fr        #
+#    Updated: 2024/09/13 17:33:31 by pstrohal         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -101,6 +101,7 @@ $(LIBFT):
 $(NAME): $(OBJS)
 	@make -s $(LIBFT)
 	@make -s -C $(LIBG)
+	
 	@$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS) -O0 -g
 	@printf "$(GREEN)$(NAME) successfully compiled!$(RESET)\n\\n"
 	@printf "$(MAGENTA)WELCOME TO MINISHELL!!!$(RESET)\n\n"

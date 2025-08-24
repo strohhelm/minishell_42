@@ -6,7 +6,7 @@
 /*   By: pstrohal <pstrohal@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/14 11:47:07 by pstrohal          #+#    #+#             */
-/*   Updated: 2024/08/14 11:47:12 by pstrohal         ###   ########.fr       */
+/*   Updated: 2024/08/17 19:02:56 by pstrohal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,15 @@ int	*check_char_behind(char **pos)
 		return (NULL);
 	if (c == '\0')
 		return (NULL);
-	else if (!ft_isalpha((int)c) && c != '_')
+	else if (!ft_isalpha((int)c) && c != '_' && c != '?')
 		ft_memmove(*pos, *pos + 1, ft_strlen(*pos + 1) + 1);
-	else if (ft_isalpha((int)c) || c == '_')
+	else if (ft_isalpha((int)c) || c == '_' || c == '?')
 	{
+		if (c == '?')
+		{
+			*var_len = 1;
+			return (var_len);
+		}
 		while (ft_isalpha((int)*(*pos + 1 + *var_len)) || ft_isdigit((int)*(*pos
 					+ 1 + *var_len)) || *(*pos + 1 + *var_len) == '_')
 			(*var_len)++;
